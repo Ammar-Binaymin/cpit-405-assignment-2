@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search and discover universities worldwide. Find detailed information about higher education institutions, their locations, and official websites. CPIT-405 Assignment 2.">
+    <meta name="keywords" content="university search, higher education, colleges, universities worldwide, academic institutions">
+    <meta name="author" content="CPIT-405 Student">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Global University Search Directory">
+    <meta property="og:description" content="Search and discover universities worldwide with our comprehensive directory.">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Global University Search Directory">
+    <meta name="twitter:description" content="Search and discover universities worldwide.">
+    
+    <title>Global University Search Directory | CPIT-405 Assignment 2</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header" role="banner">
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="university-seal">
+                        <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="2"/>
+                            <path d="M25 8L30 15H20L25 8Z" fill="currentColor"/>
+                            <rect x="15" y="15" width="20" height="20" stroke="currentColor" stroke-width="2"/>
+                            <line x1="20" y1="20" x2="20" y2="30" stroke="currentColor" stroke-width="2"/>
+                            <line x1="25" y1="20" x2="25" y2="30" stroke="currentColor" stroke-width="2"/>
+                            <line x1="30" y1="20" x2="30" y2="30" stroke="currentColor" stroke-width="2"/>
+                            <rect x="15" y="35" width="20" height="3" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1 class="site-title">Global University Directory</h1>
+                        <p class="site-tagline">Higher Education Institution Search</p>
+                    </div>
+                </div>
+                <nav class="header-nav" role="navigation" aria-label="Main navigation">
+                    <a href="#search" class="nav-link">Search</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section" aria-labelledby="hero-title">
+                <h2 id="hero-title" class="hero-title">Discover Universities Worldwide</h2>
+                <p class="hero-description">Access comprehensive information about higher education institutions across the globe. Search by name, explore by country, and connect with universities.</p>
+            </section>
+
+            <!-- Search Section -->
+            <section class="search-section" id="search" aria-labelledby="search-title">
+                <div class="search-card">
+                    <h3 id="search-title" class="section-heading">Search Universities</h3>
+                    
+                    <form class="search-form" role="search" aria-label="University search">
+                        <div class="form-group">
+                            <label for="searchInput" class="form-label">University Name or Keyword</label>
+                            <div class="search-input-wrapper">
+                                <input 
+                                    type="search" 
+                                    id="searchInput" 
+                                    class="search-input" 
+                                    placeholder="e.g., King Abdulaziz, Harvard, Oxford..."
+                                    autocomplete="off"
+                                    aria-required="true"
+                                    aria-describedby="search-help"
+                                >
+                                <button type="submit" id="searchBtn" class="btn btn-primary" aria-label="Search universities">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M13 13L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    Search
+                                </button>
+                            </div>
+                            <small id="search-help" class="form-help">Enter at least 2 characters to search</small>
+                        </div>
+                    </form>
+
+                    <!-- Quick Search -->
+                    <div class="quick-search">
+                        <p class="quick-search-label">Quick Search:</p>
+                        <div class="quick-search-buttons">
+                            <button class="quick-btn" data-search="king abdulaziz">King Abdulaziz</button>
+                            <button class="quick-btn" data-search="harvard">Harvard</button>
+                            <button class="quick-btn" data-search="oxford">Oxford</button>
+                            <button class="quick-btn" data-search="mit">MIT</button>
+                            <button class="quick-btn" data-search="stanford">Stanford</button>
+                            <button class="quick-btn" data-search="cambridge">Cambridge</button>
+                        </div>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="statistics">
+                        <div class="stat-box">
+                            <span class="stat-number" id="totalSearches">0</span>
+                            <span class="stat-label">Total Searches</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="resultsCount">0</span>
+                            <span class="stat-label">Results Found</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loadingState" class="state-container hidden" aria-live="polite" aria-busy="true">
+                <div class="loading-content">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Searching university database...</p>
+                </div>
+            </section>
+
+            <!-- Error State -->
+            <section id="errorState" class="state-container hidden" role="alert" aria-live="assertive">
+                <div class="error-content">
+                    <div class="error-icon">⚠</div>
+                    <h3 class="error-title">Search Error</h3>
+                    <p id="errorMessage" class="error-message"></p>
+                    <button id="retryBtn" class="btn btn-secondary">Try Again</button>
+                </div>
+            </section>
+
+            <!-- Empty State -->
+            <section id="emptyState" class="state-container">
+                <div class="empty-content">
+                    <div class="empty-icon">
+                        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="15" y="25" width="50" height="40" stroke="currentColor" stroke-width="2"/>
+                            <path d="M20 20L40 10L60 20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <line x1="28" y1="35" x2="28" y2="55" stroke="currentColor" stroke-width="2"/>
+                            <line x1="40" y1="35" x2="40" y2="55" stroke="currentColor" stroke-width="2"/>
+                            <line x1="52" y1="35" x2="52" y2="55" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="empty-title">Begin Your Search</h3>
+                    <p class="empty-description">Use the search box above to find universities worldwide. Enter a university name, keyword, or try our quick search options.</p>
+                    <ul class="features-list">
+                        <li>Search thousands of universities globally</li>
+                        <li>Filter results by country</li>
+                        <li>Access official university websites</li>
+                        <li>View detailed institution information</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- No Results State -->
+            <section id="noResultsState" class="state-container hidden">
+                <div class="no-results-content">
+                    <h3 class="no-results-title">No Universities Found</h3>
+                    <p class="no-results-message">No results match your search: "<span id="searchedTerm"></span>"</p>
+                    <div class="suggestions">
+                        <p class="suggestions-title">Try These Suggestions:</p>
+                        <ul class="suggestions-list">
+                            <li>Check your spelling</li>
+                            <li>Use a broader search term</li>
+                            <li>Try searching by country name</li>
+                            <li>Use well-known university names</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsContainer" class="results-section hidden" aria-labelledby="results-title">
+                <div class="results-header">
+                    <h3 id="results-title" class="results-title">Search Results</h3>
+                    <div class="results-controls">
+                        <div class="form-group">
+                            <label for="countryFilter" class="filter-label">Filter by Country:</label>
+                            <select id="countryFilter" class="country-filter" aria-label="Filter results by country">
+                                <option value="all">All Countries</option>
+                            </select>
+                        </div>
+                        <button id="clearBtn" class="btn btn-outline" aria-label="Clear search results">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="resultsList" class="results-grid" role="list"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="footer-heading">About This Project</h4>
+                    <p class="footer-text">This university search directory is developed as part of CPIT-405 (Internet Applications) Assignment 2 at King Abdulaziz University.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Data Source</h4>
+                    <p class="footer-text">University data provided by <a href="http://universities.hipolabs.com" target="_blank" rel="noopener noreferrer" class="footer-link">Universities Hipolabs API</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Course Information</h4>
+                    <p class="footer-text">CPIT-405 - Internet Applications<br>Faculty of Computing & Information Technology<br>King Abdulaziz University</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CPIT-405 Assignment 2. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
